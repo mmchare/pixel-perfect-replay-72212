@@ -1,8 +1,9 @@
 # CITYBANK — feuille de route
 
 - [x] Phase 1 : inspecter la copie GitHub, cartographier fonctionnalités, routes, données, sécurité et dépendances ; livrer le rapport.
-- [ ] Validation du rapport — en attente de l’utilisateur ; aucune modification applicative autorisée à cette étape.
-- [ ] Phase 2 : présenter le design system et attendre validation — dépend de la validation du rapport.
+- [x] Validation du rapport — audit approuvé ; seule la proposition graphique est autorisée.
+- [x] Phase 2 : préparer les trois planches graphiques et la proposition de design system CITYBANK ; vérifier visuellement chaque page.
+- [ ] Seconde validation : approuver ou corriger la direction graphique — en attente de l’utilisateur ; aucun changement applicatif avant validation.
 - [ ] Décision explicite sur l’environnement isolé et la connexion des données/utilisateurs — aucune activation ni migration avant accord ; définitions SQL manquantes à obtenir.
 - [ ] Phases 3–5 : refondre structure, authentification, dashboard et modules existants — dépend des validations précédentes.
 - [ ] Phase 6 : vérifier 375, 390, 768, 1024 et 1440 px — dépend de la refonte.
