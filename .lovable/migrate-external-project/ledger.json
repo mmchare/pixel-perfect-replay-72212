@@ -1,0 +1,106 @@
+{
+  "phase": "audit_only",
+  "source_commit": "66300bce63198b3c47a59f37366ea13514494cc7",
+  "original_repository_unchanged": true,
+  "application_code_unchanged": true,
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub mmchare/valtisx @ 66300bce63198b3c47a59f37366ea13514494cc7",
+      "outcome": "preserve",
+      "status": "audited",
+      "next_action": "Valider l’audit avant toute importation ou refonte."
+    },
+    {
+      "capability": "schema",
+      "source": "23 migrations et types générés",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Obtenir les définitions absentes et valider un environnement isolé avant toute migration."
+    },
+    {
+      "capability": "records",
+      "source": "Aucun export de données métier fourni",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Importer des exports filtrés CSV/JSON après autorisation ; ne pas toucher à la production."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Authentification source et profils liés à auth.users",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Valider explicitement le changement de connexion et obtenir les identités exportées ; vérification e-mail et nouveau mot de passe requis si migration."
+    },
+    {
+      "capability": "authorization",
+      "source": "RLS, rôles et RPC SQL",
+      "outcome": "preserve",
+      "status": "audited",
+      "next_action": "Vérifier les protections réelles et soumettre séparément toute correction nécessaire."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Stockage kyc-documents ; fichiers non fournis",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Obtenir configuration du bucket et fichiers dans un environnement autorisé."
+    },
+    {
+      "capability": "external providers",
+      "source": "Resend, passerelle IA Lovable, WhatsApp et mailto",
+      "outcome": "preserve",
+      "status": "audited",
+      "next_action": "Conserver les services ; vérifier les chemins réels après configuration sécurisée."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "/sitemap.xml ; aucun dossier API public ou Edge Functions livré",
+      "outcome": "preserve",
+      "status": "audited",
+      "next_action": "Conserver le sitemap et vérifier les éventuels appelants non documentés avant bascule."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Confirmation e-mail vers /dashboard",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Valider les URLs autorisées du nouvel environnement, sans modifier la source."
+    },
+    {
+      "capability": "webhooks",
+      "source": "Aucun handler de webhook identifié dans les fichiers inspectés",
+      "outcome": "inventory",
+      "status": "unverified",
+      "next_action": "Vérifier la configuration externe avant toute bascule."
+    },
+    {
+      "capability": "schedules",
+      "source": "Aucune tâche planifiée serveur identifiée ; polling navigateur présent",
+      "outcome": "inventory",
+      "status": "unverified",
+      "next_action": "Vérifier les tâches éventuellement configurées hors dépôt."
+    },
+    {
+      "capability": "secrets",
+      "source": "Noms de variables et secret Vault resend_api_key uniquement",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Ne demander les valeurs que par formulaire sécurisé au moment de la vérification autorisée."
+    },
+    {
+      "capability": "cutover",
+      "source": "Aucune connexion ni publication effectuée",
+      "outcome": "hold",
+      "status": "pending",
+      "next_action": "Décider explicitement du périmètre de copie Cloud et des URLs avant toute bascule."
+    },
+    {
+      "capability": "verification",
+      "source": "Analyse statique uniquement ; aucun code source exécuté",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Tests fonctionnels sur copie isolée après approbation ; ne pas déclarer de capacité opérationnelle avant tests."
+    }
+  ]
+}
