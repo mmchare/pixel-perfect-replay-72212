@@ -8,6 +8,13 @@
       "when": 1796928188819,
       "tag": "0000_citybank_demo_base_1",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796949709062,
+      "tag": "0001_citybank_demo_base_2",
+      "breakpoints": true
     }
   ]
 }

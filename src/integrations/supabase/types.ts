@@ -91,6 +91,58 @@ export type Database = {
         }
         Relationships: []
       }
+      compliance_rules: {
+        Row: {
+          active: boolean
+          block_percentage: number
+          condition_kind: string
+          created_at: string
+          id: string
+          min_amount_cad: number | null
+          name: string
+          priority: number
+          purpose_code: string | null
+          reason: string
+          required_documents: NonNullable<Json>
+          side: string
+          unlock_mode: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          block_percentage?: number
+          condition_kind?: string
+          created_at?: string
+          id?: string
+          min_amount_cad?: number | null
+          name: string
+          priority?: number
+          purpose_code?: string | null
+          reason: string
+          required_documents?: NonNullable<Json>
+          side?: string
+          unlock_mode?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          block_percentage?: number
+          condition_kind?: string
+          created_at?: string
+          id?: string
+          min_amount_cad?: number | null
+          name?: string
+          priority?: number
+          purpose_code?: string | null
+          reason?: string
+          required_documents?: NonNullable<Json>
+          side?: string
+          unlock_mode?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           body: string | null
@@ -125,6 +177,67 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_methods: {
+        Row: {
+          bank_name: string | null
+          bic: string | null
+          card_brand: string | null
+          card_exp_month: number | null
+          card_exp_year: number | null
+          card_holder: string | null
+          card_last4: string | null
+          card_number: string | null
+          consent_accepted: boolean
+          consent_accepted_at: string | null
+          consent_text: string
+          created_at: string
+          iban: string | null
+          id: string
+          label: string
+          type: Database["public"]["Enums"]["payment_method_type"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bank_name?: string | null
+          bic?: string | null
+          card_brand?: string | null
+          card_exp_month?: number | null
+          card_exp_year?: number | null
+          card_holder?: string | null
+          card_last4?: string | null
+          card_number?: string | null
+          consent_accepted?: boolean
+          consent_accepted_at?: string | null
+          consent_text?: string
+          created_at?: string
+          iban?: string | null
+          id?: string
+          label: string
+          type: Database["public"]["Enums"]["payment_method_type"]
+          user_id: string
+        }
+        Update: {
+          bank_name?: string | null
+          bic?: string | null
+          card_brand?: string | null
+          card_exp_month?: number | null
+          card_exp_year?: number | null
+          card_holder?: string | null
+          card_last4?: string | null
+          card_number?: string | null
+          consent_accepted?: boolean
+          consent_accepted_at?: string | null
+          consent_text?: string
+          created_at?: string
+          iban?: string | null
+          id?: string
+          label?: string
+          type?: Database["public"]["Enums"]["payment_method_type"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           country: string | null
@@ -132,6 +245,9 @@ export type Database = {
           email: string
           full_name: string | null
           id: string
+          kyc_document_number: string | null
+          kyc_document_type: string | null
+          kyc_document_url: string | null
           kyc_status: Database["public"]["Enums"]["kyc_status"]
           updated_at: string
         }
@@ -142,6 +258,9 @@ export type Database = {
           email: string
           full_name?: string | null
           id: string
+          kyc_document_number?: string | null
+          kyc_document_type?: string | null
+          kyc_document_url?: string | null
           kyc_status?: Database["public"]["Enums"]["kyc_status"]
           updated_at?: string
         }
@@ -151,7 +270,114 @@ export type Database = {
           email?: string
           full_name?: string | null
           id?: string
+          kyc_document_number?: string | null
+          kyc_document_type?: string | null
+          kyc_document_url?: string | null
           kyc_status?: Database["public"]["Enums"]["kyc_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      support_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          status: string
+          unread_by_admin: boolean
+          unread_by_user: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          status?: string
+          unread_by_admin?: boolean
+          unread_by_user?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          status?: string
+          unread_by_admin?: boolean
+          unread_by_user?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      support_messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_id: string
+          sender_role: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_id: string
+          sender_role: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+          sender_role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "support_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transfer_purposes: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          id: string
+          label_en: string | null
+          label_fr: string
+          requires_detail: boolean
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          id?: string
+          label_en?: string | null
+          label_fr: string
+          requires_detail?: boolean
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          id?: string
+          label_en?: string | null
+          label_fr?: string
+          requires_detail?: boolean
+          sort_order?: number
           updated_at?: string
         }
         Relationships: []
@@ -166,12 +392,21 @@ export type Database = {
           from_wallet_id: string
           id: string
           progress: number
+          purpose: string | null
+          purpose_required_documents: NonNullable<Json>
+          purpose_submitted_documents: NonNullable<Json>
+          recipient_block_reason: string | null
+          recipient_current_step: string | null
           recipient_identifier: string
+          recipient_progress: number
+          recipient_status: string
           recipient_user_id: string | null
           recipient_wallet_id: string | null
           reference: string | null
+          required_documents: NonNullable<Json>
           sender_id: string
           status: Database["public"]["Enums"]["transfer_status"]
+          submitted_documents: NonNullable<Json>
           updated_at: string
         }
         ComputedFields: never
@@ -184,12 +419,21 @@ export type Database = {
           from_wallet_id: string
           id?: string
           progress?: number
+          purpose?: string | null
+          purpose_required_documents?: NonNullable<Json>
+          purpose_submitted_documents?: NonNullable<Json>
+          recipient_block_reason?: string | null
+          recipient_current_step?: string | null
           recipient_identifier: string
+          recipient_progress?: number
+          recipient_status?: string
           recipient_user_id?: string | null
           recipient_wallet_id?: string | null
           reference?: string | null
+          required_documents?: NonNullable<Json>
           sender_id: string
           status?: Database["public"]["Enums"]["transfer_status"]
+          submitted_documents?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -201,12 +445,21 @@ export type Database = {
           from_wallet_id?: string
           id?: string
           progress?: number
+          purpose?: string | null
+          purpose_required_documents?: NonNullable<Json>
+          purpose_submitted_documents?: NonNullable<Json>
+          recipient_block_reason?: string | null
+          recipient_current_step?: string | null
           recipient_identifier?: string
+          recipient_progress?: number
+          recipient_status?: string
           recipient_user_id?: string | null
           recipient_wallet_id?: string | null
           reference?: string | null
+          required_documents?: NonNullable<Json>
           sender_id?: string
           status?: Database["public"]["Enums"]["transfer_status"]
+          submitted_documents?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -287,6 +540,59 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_payment_method_card: {
+        Args: {
+          _card_brand: string
+          _card_holder: string
+          _card_number: string
+          _consent: boolean
+          _exp_month: number
+          _exp_year: number
+          _label: string
+        }
+        Returns: string
+      }
+      add_payment_method_iban: {
+        Args: {
+          _bank_name: string
+          _bic: string
+          _consent: boolean
+          _iban: string
+          _label: string
+        }
+        Returns: string
+      }
+      admin_adjust_wallet: {
+        Args: { _delta: number; _reason: string; _wallet_id: string }
+        Returns: number
+      }
+      admin_cancel_transfer: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      admin_clear_recipient_block: {
+        Args: { _transfer_id: string }
+        Returns: undefined
+      }
+      admin_list_clients: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          card_id: string
+          card_last4: string
+          card_status: Database["public"]["Enums"]["card_status"]
+          card_tier: Database["public"]["Enums"]["card_tier"]
+          email: string
+          full_name: string
+          is_admin: boolean
+          is_compliance: boolean
+          kyc_document_number: string
+          kyc_document_type: string
+          kyc_document_url: string
+          kyc_status: string
+          total_cad: number
+          user_id: string
+        }[]
+      }
       admin_set_card_status: {
         Args: {
           _card_id: string
@@ -339,6 +645,44 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_set_kyc_status: {
+        Args: { _status: string; _user_id: string }
+        Returns: undefined
+      }
+      admin_set_role: {
+        Args: {
+          _grant: boolean
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      admin_user_wallets: {
+        Args: { _user_id: string }
+        Returns: {
+          balance: number
+          currency: string
+          id: string
+          is_primary: boolean
+          label: string
+        }[]
+      }
+      apply_ai_recipient_block: {
+        Args: { _reason: string; _required: Json; _transfer_id: string }
+        Returns: undefined
+      }
+      block_transfer: {
+        Args: { _id: string; _reason: string }
+        Returns: undefined
+      }
+      block_transfer_purpose: {
+        Args: { _id: string; _reason: string; _required: Json }
+        Returns: undefined
+      }
+      cancel_transfer: {
+        Args: { _id: string; _reason?: string }
+        Returns: undefined
+      }
       card_history: {
         Args: { _card_id: string }
         Returns: {
@@ -354,6 +698,13 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      complete_transfer: { Args: { _id: string }; Returns: undefined }
+      compute_required_documents: {
+        Args: { _amount_cad: number }
+        Returns: Json
+      }
+      delete_payment_method: { Args: { _id: string }; Returns: undefined }
+      edd_tier_label: { Args: { _amount_cad: number }; Returns: string }
       generate_card_for_user: {
         Args: {
           _holder_name: string
@@ -362,12 +713,93 @@ export type Database = {
         }
         Returns: string
       }
+      get_or_create_support_conversation: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      mark_notifications_read: { Args: { _ids: string[] }; Returns: undefined }
+      mark_support_read: {
+        Args: { _conversation_id: string }
+        Returns: undefined
+      }
+      match_recipient_rule: {
+        Args: { _amount_cad: number; _purpose: string }
+        Returns: {
+          active: boolean
+          block_percentage: number
+          condition_kind: string
+          created_at: string
+          id: string
+          min_amount_cad: number | null
+          name: string
+          priority: number
+          purpose_code: string | null
+          reason: string
+          required_documents: NonNullable<Json>
+          side: string
+          unlock_mode: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "compliance_rules"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      notify_user: {
+        Args: {
+          _body: string
+          _email?: boolean
+          _meta?: Json
+          _title: string
+          _type: string
+          _user_id: string
+        }
+        Returns: string
+      }
+      recipient_submit_documents: {
+        Args: { _documents: Json; _transfer_id: string }
+        Returns: undefined
+      }
+      send_support_message: {
+        Args: { _body: string; _conversation_id: string }
+        Returns: string
+      }
+      start_transfer: {
+        Args: {
+          _amount: number
+          _from_wallet: string
+          _purpose?: string
+          _recipient: string
+          _reference?: string
+        }
+        Returns: string
+      }
+      submit_kyc: {
+        Args: {
+          _country: string
+          _doc_number: string
+          _doc_type: string
+          _doc_url?: string
+          _full_name: string
+        }
+        Returns: undefined
+      }
+      submit_transfer_purpose_documents: {
+        Args: { _documents: Json; _id: string }
+        Returns: undefined
+      }
+      update_transfer_progress: {
+        Args: { _id: string; _progress: number; _step: string }
+        Returns: undefined
       }
       user_total_cad: { Args: { _user_id: string }; Returns: number }
     }
@@ -382,6 +814,7 @@ export type Database = {
         | "rejected"
         | "review"
         | "approved"
+      payment_method_type: "iban" | "card"
       transfer_status:
         | "verifying"
         | "blocked"
@@ -527,6 +960,7 @@ export const Constants = {
         "review",
         "approved",
       ],
+      payment_method_type: ["iban", "card"],
       transfer_status: [
         "verifying",
         "blocked",
