@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ValtisLogo } from "@/components/valtis/logo";
 import { NotificationsBell } from "@/components/valtis/notifications-bell";
 import { KycDialog } from "@/components/valtis/kyc-dialog";
+import { TransferReceipts } from "@/components/valtis/transfer-receipts";
 import { IncomingTransfersTracker } from "@/components/valtis/incoming-transfers-tracker";
 import { SupportChatWidget } from "@/components/valtis/support-chat-widget";
 import { SwiftMessage } from "@/components/valtis/swift-message";
@@ -599,6 +600,7 @@ function Dashboard() {
         </section>
 
         <IncomingTransfersTracker userId={userId} />
+        <TransferReceipts userId={userId} />
 
         <section>
           <h2 className="font-display text-xl mb-5 text-muted-foreground">{t("vos_portefeuilles")}</h2>
