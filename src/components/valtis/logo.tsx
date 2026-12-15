@@ -1,22 +1,18 @@
-export function ValtisLogo({ className = "" }: { className?: string }) {
+// Provisional CITYBANK mark (three pillars). Rename in one place: BRAND_NAME.
+export const BRAND_NAME = "CITYBANK";
+
+export function ValtisLogo({ className = "", inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
-      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path
-          d="M4 6h6l6 14L22 6h6L18 28h-4L4 6z"
-          fill="url(#gold)"
-          stroke="oklch(0.78 0.13 85 / 0.6)"
-          strokeWidth="0.5"
-        />
-        <defs>
-          <linearGradient id="gold" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-            <stop stopColor="oklch(0.88 0.14 90)" />
-            <stop offset="1" stopColor="oklch(0.65 0.12 75)" />
-          </linearGradient>
-        </defs>
+    <div className={`brand-logo flex items-center gap-2 ${className}`}>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className={inverted ? "text-primary-foreground" : "text-primary"}>
+        <path d="M3 7.5 12 3l9 4.5v1H3z" fill="currentColor" />
+        <rect x="5" y="10" width="2.5" height="8" fill="currentColor" />
+        <rect x="10.75" y="10" width="2.5" height="8" fill="currentColor" />
+        <rect x="16.5" y="10" width="2.5" height="8" fill="currentColor" />
+        <rect x="3" y="19" width="18" height="2" fill="currentColor" />
       </svg>
-      <span className="font-display text-xl font-semibold tracking-[0.2em] text-foreground">
-        VALTIS
+      <span className={`text-lg font-semibold tracking-[0.08em] ${inverted ? "text-primary-foreground" : "text-navy"}`}>
+        {BRAND_NAME}
       </span>
     </div>
   );
