@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("opens card details without the card-list page swallowing the child", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/cards/bb937567-dbf1-4f23-8d2c-766a34dbe21b");
+    expect(matches.at(-1)?.routeId).toBe("/_authenticated/cards_/$cardId");
+    expect(matches.some((match) => match.routeId === "/_authenticated/cards")).toBe(false);
+  });
+
 });

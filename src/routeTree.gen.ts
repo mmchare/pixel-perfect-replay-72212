@@ -18,7 +18,7 @@ import { Route as AuthenticatedCardsRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedWalletsRouteImport } from './routes/_authenticated/wallets'
-import { Route as AuthenticatedCardsCardIdRouteImport } from './routes/_authenticated/cards.$cardId'
+import { Route as AuthenticatedCardsCardIdRouteImport } from './routes/_authenticated/cards_.$cardId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,9 +66,9 @@ const AuthenticatedWalletsRoute = AuthenticatedWalletsRouteImport.update({
 } as any)
 const AuthenticatedCardsCardIdRoute =
   AuthenticatedCardsCardIdRouteImport.update({
-    id: '/$cardId',
-    path: '/$cardId',
-    getParentRoute: () => AuthenticatedCardsRoute,
+    id: '/cards_/$cardId',
+    path: '/cards/$cardId',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -76,7 +76,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/cards': typeof AuthenticatedCardsRouteWithChildren
+  '/cards': typeof AuthenticatedCardsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/wallets': typeof AuthenticatedWalletsRoute
@@ -87,7 +87,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/cards': typeof AuthenticatedCardsRouteWithChildren
+  '/cards': typeof AuthenticatedCardsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/wallets': typeof AuthenticatedWalletsRoute
@@ -100,11 +100,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
-  '/_authenticated/cards': typeof AuthenticatedCardsRouteWithChildren
+  '/_authenticated/cards': typeof AuthenticatedCardsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/wallets': typeof AuthenticatedWalletsRoute
-  '/_authenticated/cards/$cardId': typeof AuthenticatedCardsCardIdRoute
+  '/_authenticated/cards_/$cardId': typeof AuthenticatedCardsCardIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,7 +140,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/settings'
     | '/_authenticated/wallets'
-    | '/_authenticated/cards/$cardId'
+    | '/_authenticated/cards_/$cardId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -215,41 +215,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWalletsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/cards/$cardId': {
-      id: '/_authenticated/cards/$cardId'
-      path: '/$cardId'
+    '/_authenticated/cards_/$cardId': {
+      id: '/_authenticated/cards_/$cardId'
+      path: '/cards/$cardId'
       fullPath: '/cards/$cardId'
       preLoaderRoute: typeof AuthenticatedCardsCardIdRouteImport
-      parentRoute: typeof AuthenticatedCardsRoute
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
-interface AuthenticatedCardsRouteChildren {
-  AuthenticatedCardsCardIdRoute: typeof AuthenticatedCardsCardIdRoute
-}
-
-const AuthenticatedCardsRouteChildren: AuthenticatedCardsRouteChildren = {
-  AuthenticatedCardsCardIdRoute: AuthenticatedCardsCardIdRoute,
-}
-
-const AuthenticatedCardsRouteWithChildren =
-  AuthenticatedCardsRoute._addFileChildren(AuthenticatedCardsRouteChildren)
-
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
-  AuthenticatedCardsRoute: typeof AuthenticatedCardsRouteWithChildren
+  AuthenticatedCardsRoute: typeof AuthenticatedCardsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedWalletsRoute: typeof AuthenticatedWalletsRoute
+  AuthenticatedCardsCardIdRoute: typeof AuthenticatedCardsCardIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
-  AuthenticatedCardsRoute: AuthenticatedCardsRouteWithChildren,
+  AuthenticatedCardsRoute: AuthenticatedCardsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedWalletsRoute: AuthenticatedWalletsRoute,
+  AuthenticatedCardsCardIdRoute: AuthenticatedCardsCardIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

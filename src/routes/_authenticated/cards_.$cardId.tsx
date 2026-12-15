@@ -8,7 +8,7 @@ import { ValtisLogo } from "@/components/valtis/logo";
 import { Button } from "@/components/ui/button";
 import { useGhostMode } from "@/hooks/use-ghost-mode";
 
-export const Route = createFileRoute("/_authenticated/cards/$cardId")({
+export const Route = createFileRoute("/_authenticated/cards_/$cardId")({
   head: () => ({ meta: [{ title: "Détails carte · CITYBANK" }] }),
   component: CardDetail,
   errorComponent: ({ error }) => (

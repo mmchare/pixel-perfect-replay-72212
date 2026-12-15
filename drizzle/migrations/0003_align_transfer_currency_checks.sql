@@ -1,0 +1,1 @@
+DO $$ DECLARE definition text; BEGIN SELECT pg_get_functiondef('public.complete_transfer(uuid)'::regprocedure) INTO definition; definition := replace(definition, 'v_source.currency <> v_t.currency OR v_target.currency <> v_t.currency', 'v_source.currency::text <> v_t.currency OR v_target.currency::text <> v_t.currency'); EXECUTE definition; END $$;

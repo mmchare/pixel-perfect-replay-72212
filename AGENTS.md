@@ -35,3 +35,8 @@ use the editor.
 - CITYBANK colors and legacy gold aliases live in src/styles.css; use semantic tokens and Source Sans 3 for presentation.
 
 - Initialize i18n with a stable French locale and restore browser preferences after mount; this avoids SSR hydration mismatch.
+
+- Card detail uses cards_.$cardId.tsx to keep /cards/:cardId independent of the card-list page, which is not a layout.
+
+- Final demo-transfer debits are atomic in complete_transfer; verify cancellation, both account owners/currencies, KYC, recipient and balance after row locks.
+- If cancellation precedes transfer creation completion, cancel the returned transfer ID before starting progress.

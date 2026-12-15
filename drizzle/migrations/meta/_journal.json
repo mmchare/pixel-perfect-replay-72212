@@ -15,6 +15,20 @@
       "when": 1796949709062,
       "tag": "0001_citybank_demo_base_2",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797325897193,
+      "tag": "0002_secure_demo_transfer_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797325989119,
+      "tag": "0003_align_transfer_currency_checks",
+      "breakpoints": true
     }
   ]
 }

@@ -279,20 +279,17 @@ function Dashboard() {
       list[i] = { ...list[i], status: "done" };
       setSteps([...list]);
     }
-    setProgress(100);
+    if (cancelledRef.current) return;
     if (tId) {
       const { error: completeError } = await supabase.rpc("complete_transfer" as never, { _id: tId } as never);
       if (completeError) {
-        // Le débit n'a PAS eu lieu (ex: KYC du destinataire pas encore approuvé côté serveur).
-        // On ne doit jamais afficher "succès" dans ce cas — le virement finalisera automatiquement
-        // dès que le destinataire sera validé (voir admin_set_kyc_status côté SQL).
-        setBlockReason(
-          "Votre virement est intégralement vérifié de votre côté. Il reste en attente de la validation d'identité du destinataire — il se finalisera automatiquement dès que celle-ci sera complète, sans action supplémentaire de votre part."
-        );
+        setBlockReason(completeError.message);
         setPhase("awaiting_recipient");
         return;
       }
     }
+    if (cancelledRef.current) return;
+    setProgress(100);
     qc.invalidateQueries({ queryKey: ["wallets"] });
     setPhase("success");
   }
@@ -393,6 +390,14 @@ function Dashboard() {
     }
     const id = (tId as unknown) as string;
     setTransferId(id);
+    // Cancellation can happen while the creation request is still in flight.
+    if (cancelledRef.current) {
+      const { error: cancelError } = await supabase.rpc("cancel_transfer", {
+        _id: id, _reason: "Annulé par le donneur d'ordre",
+      });
+      if (cancelError) toast.error(cancelError.message);
+      return;
+    }
     // Motif libre : analyse conformité par IA. Si le bien décrit est réglementé,
     // le destinataire est bloqué à 63% et doit déposer les justificatifs demandés.
     if (requiresDetail) {
