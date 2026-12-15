@@ -1,0 +1,2 @@
+ALTER POLICY "authenticated read rules" ON public.compliance_rules TO authenticated USING (active = true OR (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role)));
+COMMENT ON POLICY "authenticated read rules" ON public.compliance_rules IS 'Clients read active transfer rules only; administrators can also read inactive configuration. Writes remain admin-only.';

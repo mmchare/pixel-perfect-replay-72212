@@ -29,6 +29,13 @@
       "when": 1797325989119,
       "tag": "0003_align_transfer_currency_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797327022337,
+      "tag": "0004_restrict_compliance_rules_read_access",
+      "breakpoints": true
     }
   ]
 }
