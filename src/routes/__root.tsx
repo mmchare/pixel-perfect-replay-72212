@@ -12,6 +12,17 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { registerPWA } from "@/lib/pwa-register";
+import { Toaster } from "@/components/ui/sonner";
+import { PWAInstallPrompt } from "@/components/valtis/pwa-install-prompt";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import "@fontsource/inter-tight/400.css";
+import "@fontsource/inter-tight/500.css";
+import "@fontsource/inter-tight/600.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
+import i18n from "../i18n/config";
 
 function NotFoundComponent() {
   return (
@@ -75,27 +86,50 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "theme-color", content: "#0A0A0A" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { title: "Valtis — Banque privée nouvelle génération" },
+      { name: "description", content: "Gestion de fortune, conformité bancaire et transferts haute sécurité pour le Canada et l'Europe." },
+      { name: "author", content: "Valtis" },
+      { property: "og:title", content: "Valtis — Banque privée nouvelle génération" },
+      { property: "og:description", content: "Gestion de fortune, conformité bancaire et transferts haute sécurité pour le Canada et l'Europe." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Valtis — Banque privée nouvelle génération" },
+      { name: "twitter:description", content: "Gestion de fortune, conformité bancaire et transferts haute sécurité pour le Canada et l'Europe." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/7MZQLluK7gPh7RD7gZWAWEcXD8s2/social-images/social-1781985197661-Gemini_Generated_Image_onuiqtonuiq[...]" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/7MZQLluK7gPh7RD7gZWAWEcXD8s2/social-images/social-1781985197661-Gemini_Generated_Image_onuiqtonui[...]" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      {
+        rel: "manifest",
+        href: "/manifest.webmanifest",
+      },
+      {
+        rel: "apple-touch-icon",
+        sizes: "180x180",
+        href: "/apple-touch-icon.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "192x192",
+        href: "/icon-192x192.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "512x512",
+        href: "/icon-512x512.png",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>
@@ -121,10 +155,47 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    registerPWA();
+  }, []);
+
+  // Language detection & persistence - client-side only
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const storedLanguage = window.localStorage.getItem("valtis_lang");
+    const browserLanguage = window.navigator.language.toLowerCase().split("-")[0];
+    const language = storedLanguage === "en" || storedLanguage === "fr"
+      ? storedLanguage
+      : browserLanguage === "en"
+      ? "en"
+      : "fr";
+
+    const persistLanguage = (nextLanguage: string) => {
+      window.localStorage.setItem("valtis_lang", nextLanguage === "en" ? "en" : "fr");
+    };
+    
+    i18n.on("languageChanged", persistLanguage);
+    void i18n.changeLanguage(language);
+
+    return () => {
+      i18n.off("languageChanged", persistLanguage);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    document.documentElement.lang = i18n.resolvedLanguage === "en" ? "en" : "fr";
+  }, [i18n.resolvedLanguage]);
+
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="fixed bottom-4 right-4 z-[60]">
+        <LanguageSwitcher />
+      </div>
+      <Outlet key={i18n.resolvedLanguage} />
+      <Toaster />
+      <PWAInstallPrompt />
     </QueryClientProvider>
   );
 }
