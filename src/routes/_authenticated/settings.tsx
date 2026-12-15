@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/settings")({
-  head: () => ({ meta: [{ title: "Moyens de paiement · Valtis" }] }),
+  head: () => ({ meta: [{ title: "Moyens de paiement · CITYBANK" }] }),
   component: Settings,
 });
 
@@ -319,7 +319,7 @@ function Settings() {
           <AlertDialogHeader>
             <AlertDialogTitle>Supprimer ce moyen de paiement ?</AlertDialogTitle>
             <AlertDialogDescription>
-              « {toDelete?.label} » sera définitivement supprimé de votre compte Valtis.
+              « {toDelete?.label} » sera définitivement supprimé de votre compte CITYBANK.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

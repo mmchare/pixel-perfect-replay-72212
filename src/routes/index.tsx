@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Valtis — Gestion de fortune. Conformité bancaire." },
+      { title: "CITYBANK — Gestion de fortune. Conformité bancaire." },
       { name: "description", content: "Plateforme bancaire haute performance pour clients fortunés au Canada et en Europe. Transferts sécurisés, conformité EDD, traçabilité absolue." },
     ],
   }),

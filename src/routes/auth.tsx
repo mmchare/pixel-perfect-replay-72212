@@ -16,8 +16,8 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Connexion · Valtis" },
-      { name: "description", content: "Accédez à votre espace privé Valtis." },
+      { title: "Connexion · CITYBANK" },
+      { name: "description", content: "Accédez à votre espace privé CITYBANK." },
     ],
   }),
   component: AuthPage,

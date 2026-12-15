@@ -30,3 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - TS strictness flags (noUncheckedIndexedAccess, exactOptionalPropertyTypes, etc.) removed from tsconfig: ValtisBank source was written without them and must be preserved as-is.
+
+- Shared navigation lives in src/components/valtis/app-shell.tsx around the authenticated Outlet; preserve page actions and the existing access guard.
+- CITYBANK colors and legacy gold aliases live in src/styles.css; use semantic tokens and Source Sans 3 for presentation.
+
+- Initialize i18n with a stable French locale and restore browser preferences after mount; this avoids SSR hydration mismatch.

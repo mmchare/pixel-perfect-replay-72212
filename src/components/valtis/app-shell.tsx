@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { LayoutDashboard, Wallet, CreditCard, Landmark, ShieldCheck } from "lucide-react";
@@ -24,6 +25,7 @@ function useIsAdmin(userId: string) {
 }
 
 export function AppShell({ userId, children }: { userId: string; children: ReactNode }) {
+  const { t } = useTranslation();
   const isAdmin = useIsAdmin(userId);
   const items = isAdmin
     ? [...NAV, { to: "/admin", label: "Administration", short: "Admin", icon: ShieldCheck } as const]
@@ -35,7 +37,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
         <div className="flex h-16 items-center border-b border-sidebar-border px-6">
           <Link to="/dashboard"><ValtisLogo inverted /></Link>
         </div>
-        <nav aria-label="Navigation principale" className="flex-1 space-y-1 p-3">
+        <nav aria-label={t("navigation_principale")} className="flex-1 space-y-1 p-3">
           {items.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
@@ -44,20 +46,20 @@ export function AppShell({ userId, children }: { userId: string; children: React
               activeProps={{ className: "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary" }}
             >
               <Icon className="size-4 shrink-0" aria-hidden="true" />
-              {label}
+              {t(label)}
             </Link>
           ))}
         </nav>
         <p className="border-t border-sidebar-border px-6 py-4 text-xs text-sidebar-foreground/60">
-          Environnement de démonstration
+          {t("environnement_demonstration")}
         </p>
       </aside>
 
       <div className="pb-20 lg:pb-0">{children}</div>
 
       <nav
-        aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-50 grid border-t border-border bg-card lg:hidden"
+        aria-label={t("navigation_principale")}
+        className="fixed inset-x-0 bottom-0 z-50 grid border-t border-border bg-card lg:hidden pb-[env(safe-area-inset-bottom)]"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map(({ to, short, icon: Icon }) => (
@@ -68,7 +70,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
             activeProps={{ className: "text-primary" }}
           >
             <Icon className="size-5" aria-hidden="true" />
-            <span className="truncate">{short}</span>
+            <span className="truncate">{t(short)}</span>
           </Link>
         ))}
       </nav>

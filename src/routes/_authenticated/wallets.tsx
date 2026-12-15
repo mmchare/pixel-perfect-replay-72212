@@ -10,7 +10,7 @@ import { useGhostMode, formatAmount } from "@/hooks/use-ghost-mode";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/_authenticated/wallets")({
-  head: () => ({ meta: [{ title: "Portefeuilles · Valtis" }] }),
+  head: () => ({ meta: [{ title: "Portefeuilles · CITYBANK" }] }),
   component: Wallets,
 });
 

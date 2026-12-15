@@ -108,7 +108,7 @@ export function SupportChatWidget({ userId }: { userId: string | null }) {
   const hasUnread = !open && conversation?.unread_by_user;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-20 right-4 lg:bottom-16 lg:right-5 z-50 flex flex-col items-end gap-3">
       {open && (
         <div className="w-[min(92vw,380px)] h-[min(70vh,520px)] rounded-2xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-fade-in-up">
           <div className="flex items-center justify-between px-4 h-14 border-b border-border/60 bg-gradient-to-r from-primary/10 to-transparent shrink-0">

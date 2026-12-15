@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useGhostMode } from "@/hooks/use-ghost-mode";
 
 export const Route = createFileRoute("/_authenticated/cards/$cardId")({
-  head: () => ({ meta: [{ title: "Détails carte · Valtis" }] }),
+  head: () => ({ meta: [{ title: "Détails carte · CITYBANK" }] }),
   component: CardDetail,
   errorComponent: ({ error }) => (
     <div className="min-h-screen flex items-center justify-center text-sm text-muted-foreground p-6 text-center">
@@ -145,7 +145,7 @@ function CardDetail() {
               <div className={`${isGold ? "card-premium shimmer-gold" : "card-soft"} rounded-2xl p-6 aspect-[1.586/1] flex flex-col justify-between relative overflow-hidden`}>
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className={`text-xs uppercase tracking-[0.25em] ${isGold ? "text-white/60" : "text-muted-foreground"}`}>{card.brand}</p>
+                    <p className={`text-xs uppercase tracking-[0.25em] ${isGold ? "text-primary-foreground/60" : "text-muted-foreground"}`}>{card.brand}</p>
                     <p className={`text-[10px] mt-1 uppercase tracking-widest ${isGold ? "text-gold-gradient" : "text-primary"}`}>
                       {isGold ? "Gold Plus" : "Standard"}
                     </p>
@@ -159,29 +159,29 @@ function CardDetail() {
                   </span>
                 </div>
                 <div className="space-y-3">
-                  <p className={`font-mono text-lg tracking-[0.18em] ${isGold ? "text-white" : "text-foreground"}`}>
+                  <p className={`font-mono text-lg tracking-[0.18em] ${isGold ? "text-primary-foreground" : "text-foreground"}`}>
                     {masked ? "•••• •••• •••• " + card.card_number.slice(-4) : formatNumber(card.card_number)}
                   </p>
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-white/50" : "text-muted-foreground"}`}>Titulaire</p>
-                      <p className={`text-xs font-medium ${isGold ? "text-white" : "text-foreground"}`}>{card.holder_name.toUpperCase()}</p>
+                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-primary-foreground/50" : "text-muted-foreground"}`}>Titulaire</p>
+                      <p className={`text-xs font-medium ${isGold ? "text-primary-foreground" : "text-foreground"}`}>{card.holder_name.toUpperCase()}</p>
                     </div>
                     <div>
-                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-white/50" : "text-muted-foreground"}`}>Exp.</p>
-                      <p className={`text-xs font-mono ${isGold ? "text-white" : "text-foreground"}`}>
+                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-primary-foreground/50" : "text-muted-foreground"}`}>Exp.</p>
+                      <p className={`text-xs font-mono ${isGold ? "text-primary-foreground" : "text-foreground"}`}>
                         {String(card.expiry_month).padStart(2, "0")}/{String(card.expiry_year).slice(-2)}
                       </p>
                     </div>
                     <div>
-                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-white/50" : "text-muted-foreground"}`}>CVV</p>
-                      <p className={`text-xs font-mono ${isGold ? "text-white" : "text-foreground"}`}>{masked ? "•••" : card.cvv}</p>
+                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-primary-foreground/50" : "text-muted-foreground"}`}>CVV</p>
+                      <p className={`text-xs font-mono ${isGold ? "text-primary-foreground" : "text-foreground"}`}>{masked ? "•••" : card.cvv}</p>
                     </div>
                   </div>
                 </div>
                 <button
                   onClick={() => setReveal((r) => !r)}
-                  className={`absolute top-3 right-3 p-1.5 rounded-full transition ${isGold ? "bg-white/10 hover:bg-white/20 text-white" : "bg-muted hover:bg-muted/70 text-muted-foreground"}`}
+                  className={`absolute top-3 right-3 p-1.5 rounded-full transition ${isGold ? "bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground" : "bg-muted hover:bg-muted/70 text-muted-foreground"}`}
                   title={reveal ? "Masquer" : "Révéler"}
                 >
                   {reveal ? <Lock className="w-3 h-3" /> : <Eye className="w-3 h-3" />}

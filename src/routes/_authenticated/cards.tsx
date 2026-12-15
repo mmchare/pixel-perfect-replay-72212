@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/_authenticated/cards")({
-  head: () => ({ meta: [{ title: "Mes cartes · Valtis" }] }),
+  head: () => ({ meta: [{ title: "Mes cartes · CITYBANK" }] }),
   component: CardsPage,
 });
 
@@ -108,7 +108,7 @@ function CardsPage() {
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className={`text-xs uppercase tracking-[0.25em] ${isGold ? "text-white/60" : "text-muted-foreground"}`}>{c.brand}</p>
+                    <p className={`text-xs uppercase tracking-[0.25em] ${isGold ? "text-primary-foreground/60" : "text-muted-foreground"}`}>{c.brand}</p>
                     <p className={`text-[10px] mt-1 uppercase tracking-widest ${isGold ? "text-gold-gradient" : "text-primary"}`}>
                       {isGold ? t("gold_plus") : t("standard")}
                     </p>
@@ -122,29 +122,29 @@ function CardsPage() {
                   </span>
                 </div>
                 <div className="space-y-3">
-                  <p className={`font-mono text-lg tracking-[0.18em] ${isGold ? "text-white" : "text-foreground"}`}>
+                  <p className={`font-mono text-lg tracking-[0.18em] ${isGold ? "text-primary-foreground" : "text-foreground"}`}>
                     {masked ? "•••• •••• •••• " + c.card_number.slice(-4) : formatNumber(c.card_number)}
                   </p>
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-white/50" : "text-muted-foreground"}`}>{t("titulaire")}</p>
-                      <p className={`text-xs font-medium ${isGold ? "text-white" : "text-foreground"}`}>{c.holder_name.toUpperCase()}</p>
+                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-primary-foreground/50" : "text-muted-foreground"}`}>{t("titulaire")}</p>
+                      <p className={`text-xs font-medium ${isGold ? "text-primary-foreground" : "text-foreground"}`}>{c.holder_name.toUpperCase()}</p>
                     </div>
                     <div>
-                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-white/50" : "text-muted-foreground"}`}>{t("exp")}</p>
-                      <p className={`text-xs font-mono ${isGold ? "text-white" : "text-foreground"}`}>
+                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-primary-foreground/50" : "text-muted-foreground"}`}>{t("exp")}</p>
+                      <p className={`text-xs font-mono ${isGold ? "text-primary-foreground" : "text-foreground"}`}>
                         {String(c.expiry_month).padStart(2, "0")}/{String(c.expiry_year).slice(-2)}
                       </p>
                     </div>
                     <div>
-                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-white/50" : "text-muted-foreground"}`}>CVV</p>
-                      <p className={`text-xs font-mono ${isGold ? "text-white" : "text-foreground"}`}>{masked ? "•••" : c.cvv}</p>
+                      <p className={`text-[9px] uppercase tracking-widest ${isGold ? "text-primary-foreground/50" : "text-muted-foreground"}`}>CVV</p>
+                      <p className={`text-xs font-mono ${isGold ? "text-primary-foreground" : "text-foreground"}`}>{masked ? "•••" : c.cvv}</p>
                     </div>
                   </div>
                 </div>
                 <button
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); setReveal((r) => ({ ...r, [c.id]: !r[c.id] })); }}
-                  className={`absolute top-3 right-3 p-1.5 rounded-full transition ${isGold ? "bg-white/10 hover:bg-white/20 text-white" : "bg-muted hover:bg-muted/70 text-muted-foreground"}`}
+                  className={`absolute top-3 right-3 p-1.5 rounded-full transition ${isGold ? "bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground" : "bg-muted hover:bg-muted/70 text-muted-foreground"}`}
                   title={shown ? t("masquer") : t("reveler")}
                 >
                   {shown ? <Lock className="w-3 h-3" /> : <Eye className="w-3 h-3" />}

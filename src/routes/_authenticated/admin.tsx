@@ -50,7 +50,7 @@ import {
 } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Administration · Valtis" }] }),
+  head: () => ({ meta: [{ title: "Administration · CITYBANK" }] }),
   component: AdminGateWrapper,
 });
 
@@ -454,7 +454,7 @@ function AdminPage({ onLock }: { onLock: () => void }) {
           <Crown className="w-6 h-6 text-gold-gradient" />
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Centre de pilotage</p>
-            <h1 className="font-display text-3xl font-semibold">Administration Valtis</h1>
+            <h1 className="font-display text-3xl font-semibold">Administration CITYBANK</h1>
           </div>
         </div>
 
@@ -761,7 +761,7 @@ function AdminPage({ onLock }: { onLock: () => void }) {
               <UserPlus className="w-5 h-5 text-primary" /> Inscrire un nouveau client
             </DialogTitle>
             <DialogDescription>
-              Le client reçoit par e-mail ses identifiants, son numéro de compte, le code SWIFT Valtis, le WhatsApp du
+              Le client reçoit par e-mail ses identifiants, son numéro de compte, le code SWIFT CITYBANK, le WhatsApp du
               service client et le lien bankvaltis.com.
             </DialogDescription>
           </DialogHeader>

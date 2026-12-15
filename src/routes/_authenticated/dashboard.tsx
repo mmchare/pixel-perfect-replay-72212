@@ -33,7 +33,7 @@ import {
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Tableau de bord · Valtis" }] }),
+  head: () => ({ meta: [{ title: "Tableau de bord · CITYBANK" }] }),
   component: Dashboard,
 });
 
@@ -483,7 +483,7 @@ function Dashboard() {
           <div className="flex items-center gap-2">
             <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="md:hidden" title={t("menu")}>
+                <Button variant="ghost" size="sm" className="hidden" title={t("menu")}>
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
@@ -602,7 +602,7 @@ function Dashboard() {
               <div key={w.id} className={`${w.is_primary ? "card-premium shimmer-gold" : "card-soft"} rounded-2xl p-6 aspect-[2.2/1] flex flex-col justify-between animate-fade-in-up`}>
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className={`text-xs uppercase tracking-[0.25em] ${w.is_primary ? "text-white/60" : "text-muted-foreground"}`}>{w.label}</p>
+                    <p className={`text-xs uppercase tracking-[0.25em] ${w.is_primary ? "text-primary-foreground/60" : "text-muted-foreground"}`}>{w.label}</p>
                     <p className={`text-xs mt-1 ${w.is_primary ? "text-gold-gradient" : "text-primary"}`}>{w.currency}</p>
                   </div>
                   {w.is_primary && (
@@ -612,10 +612,10 @@ function Dashboard() {
                   )}
                 </div>
                 <div>
-                  <p className={`font-display text-3xl font-semibold ${w.is_primary ? "text-white" : "text-foreground"}`}>
+                  <p className={`font-display text-3xl font-semibold ${w.is_primary ? "text-primary-foreground" : "text-foreground"}`}>
                     {formatAmount(Number(w.balance), w.currency, ghost)}
                   </p>
-                  <p className={`text-xs mt-1 tracking-wider ${w.is_primary ? "text-white/50" : "text-muted-foreground"}`}>
+                  <p className={`text-xs mt-1 tracking-wider ${w.is_primary ? "text-primary-foreground/50" : "text-muted-foreground"}`}>
                     •••• •••• •••• {w.id.slice(-4).toUpperCase()}
                   </p>
                 </div>
@@ -932,11 +932,11 @@ function Dashboard() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="font-display">Recevoir des fonds</DialogTitle>
-            <DialogDescription>Partagez votre tag Valtis ou vos coordonnées bancaires.</DialogDescription>
+            <DialogDescription>Partagez votre tag CITYBANK ou vos coordonnées bancaires.</DialogDescription>
           </DialogHeader>
           <div className="space-y-5">
             <div className="rounded-xl border border-gold/30 bg-gold/5 p-5 text-center">
-              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Votre tag Valtis</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Votre tag CITYBANK</p>
               <p className="font-display text-2xl text-gold-gradient">{valtisTag}</p>
               <Button variant="ghost-gold" size="sm" className="mt-3" onClick={copyTag}>
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}

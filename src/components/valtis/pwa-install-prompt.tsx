@@ -52,7 +52,7 @@ export function PWAInstallPrompt() {
       if (deferredRef.current) {
         setIsVisible(true);
       } else if (window.localStorage.getItem(INSTALLED_KEY) === "1") {
-        toast.info("Valtis est déjà installé sur cet appareil.");
+        toast.info("CITYBANK est déjà installé sur cet appareil.");
       } else {
         toast.info(
           "Ouvrez le menu de votre navigateur puis « Installer l'application » — ou revenez plus tard pour la proposition automatique.",
@@ -100,10 +100,10 @@ export function PWAInstallPrompt() {
           </div>
           <div className="flex-1">
             <h3 className="font-display text-sm font-semibold text-foreground">
-              Installer Valtis sur votre appareil
+              Installer CITYBANK sur votre appareil
             </h3>
             <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-              Ajoutez Valtis à votre écran d'accueil pour un accès rapide et une expérience
+              Ajoutez CITYBANK à votre écran d'accueil pour un accès rapide et une expérience
               d'application native.
             </p>
             <div className="mt-3 flex items-center gap-2">

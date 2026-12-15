@@ -62,32 +62,32 @@
 :root {
   --radius: 0.5rem;
   /* CITYBANK: #056DAE primary, #003B70 navy, #002B50 deep, #F2F5F8 bg, #DCE3EA border, #172B3A text */
-  --background: oklch(0.968 0.005 247);
-  --foreground: oklch(0.27 0.035 240);
-  --surface: oklch(0.968 0.005 247);
+  --background: oklch(0.968725 0.005139 247.877);
+  --foreground: oklch(0.279555 0.038063 242.266);
+  --surface: oklch(0.968725 0.005139 247.877);
   --surface-elevated: oklch(1 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.27 0.035 240);
+  --card-foreground: oklch(0.279555 0.038063 242.266);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.27 0.035 240);
-  --primary: oklch(0.51 0.13 245);
+  --popover-foreground: oklch(0.279555 0.038063 242.266);
+  --primary: oklch(0.517903 0.130756 245.764);
   --primary-foreground: oklch(1 0 0);
-  --navy: oklch(0.34 0.1 252);
-  --navy-deep: oklch(0.27 0.075 252);
+  --navy: oklch(0.351445 0.106496 252.427);
+  --navy-deep: oklch(0.284871 0.080920 250.134);
   --secondary: oklch(0.94 0.012 247);
   --secondary-foreground: oklch(0.34 0.1 252);
   --muted: oklch(0.95 0.008 247);
   --muted-foreground: oklch(0.48 0.03 240);
   --accent: oklch(0.94 0.025 245);
   --accent-foreground: oklch(0.34 0.1 252);
-  --destructive: oklch(0.58 0.17 25);
+  --destructive: oklch(0.596550 0.181759 24.512);
   --destructive-foreground: oklch(1 0 0);
-  --success: oklch(0.63 0.14 155);
+  --success: oklch(0.632870 0.140634 159.016);
   --success-foreground: oklch(1 0 0);
-  --border: oklch(0.91 0.012 247);
-  --input: oklch(0.91 0.012 247);
-  --ring: oklch(0.51 0.13 245);
-  --gold: oklch(0.51 0.13 245);
+  --border: oklch(0.912538 0.012173 247.960);
+  --input: oklch(0.912538 0.012173 247.960);
+  --ring: oklch(0.517903 0.130756 245.764);
+  --gold: oklch(0.517903 0.130756 245.764);
   --gold-glow: oklch(0.58 0.13 245);
   --gold-foreground: oklch(1 0 0);
   --chart-1: oklch(0.51 0.13 245);
@@ -95,11 +95,11 @@
   --chart-3: oklch(0.63 0.14 155);
   --chart-4: oklch(0.58 0.17 25);
   --chart-5: oklch(0.7 0.06 240);
-  --sidebar: oklch(0.27 0.075 252);
+  --sidebar: oklch(0.284871 0.080920 250.134);
   --sidebar-foreground: oklch(0.9 0.02 247);
-  --sidebar-primary: oklch(0.51 0.13 245);
+  --sidebar-primary: oklch(0.517903 0.130756 245.764);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.34 0.1 252);
+  --sidebar-accent: oklch(0.351445 0.106496 252.427);
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0.36 0.07 252);
   --sidebar-ring: oklch(0.51 0.13 245);
@@ -191,3 +191,21 @@ a[href*="lovable.dev"] {
 @media (min-width: 1024px) {
   .app-shell header .brand-logo { display: none; }
 }
+
+/* The shared navigation replaces the old horizontal page menus. */
+.app-shell header nav { display: none; }
+@media (min-width: 1024px) {
+  .app-shell header > div { justify-content: flex-end; }
+}
+@media (max-width: 639px) {
+  .app-shell main { padding: 1.5rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up { animation: none; }
+}
+
+/* Keep bank-card labels legible on navy, including legacy gold aliases. */
+.card-premium .text-gold-gradient, .card-premium .text-primary {
+  color: var(--primary-foreground);
+}
+.card-premium .border-gold { border-color: color-mix(in oklab, var(--primary-foreground) 40%, transparent); }

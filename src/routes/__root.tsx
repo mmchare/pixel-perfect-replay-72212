@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  ClientOnly,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -85,20 +86,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0A0A0A" },
+      { name: "theme-color", content: "#003B70" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { title: "Valtis — Banque privée nouvelle génération" },
+      { title: "CITYBANK — Banque privée nouvelle génération" },
       { name: "description", content: "Gestion de fortune, conformité bancaire et transferts haute sécurité pour le Canada et l'Europe." },
-      { name: "author", content: "Valtis" },
-      { property: "og:title", content: "Valtis — Banque privée nouvelle génération" },
+      { name: "author", content: "CITYBANK" },
+      { property: "og:title", content: "CITYBANK — Banque privée nouvelle génération" },
       { property: "og:description", content: "Gestion de fortune, conformité bancaire et transferts haute sécurité pour le Canada et l'Europe." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Valtis — Banque privée nouvelle génération" },
+      { name: "twitter:title", content: "CITYBANK — Banque privée nouvelle génération" },
       { name: "twitter:description", content: "Gestion de fortune, conformité bancaire et transferts haute sécurité pour le Canada et l'Europe." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/7MZQLluK7gPh7RD7gZWAWEcXD8s2/social-images/social-1781985197661-Gemini_Generated_Image_onuiqtonuiq[...]" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/7MZQLluK7gPh7RD7gZWAWEcXD8s2/social-images/social-1781985197661-Gemini_Generated_Image_onuiqtonui[...]" },
     ],
     links: [
       {
@@ -116,15 +115,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "icon",
-        type: "image/png",
-        sizes: "192x192",
-        href: "/icon-192x192.png",
-      },
-      {
-        rel: "icon",
-        type: "image/png",
-        sizes: "512x512",
-        href: "/icon-512x512.png",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
       },
     ],
   }),
@@ -186,8 +178,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="fixed bottom-4 right-4 z-[60]">
-        <LanguageSwitcher />
+      <div className="fixed bottom-20 left-4 z-[60] lg:bottom-4 lg:left-auto lg:right-4">
+        <ClientOnly><LanguageSwitcher /></ClientOnly>
       </div>
       <Outlet key={i18n.resolvedLanguage} />
       <Toaster />
