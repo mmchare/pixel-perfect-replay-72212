@@ -66,14 +66,14 @@ function Index() {
         <div className="mt-24 max-w-md mx-auto">
           <div className="card-premium shimmer-gold rounded-2xl p-8 aspect-[1.586/1] flex flex-col justify-between text-left">
             <div className="flex justify-between items-start">
-              <span className="text-xs tracking-[0.3em] text-muted-foreground uppercase">{t("valtis_gold_plus")}</span>
-              <ValtisLogo className="scale-75 -mt-1" />
+              <span className="text-xs tracking-[0.3em] text-primary-foreground/75 uppercase">{t("valtis_gold_plus")}</span>
+              <ValtisLogo inverted className="scale-75 -mt-1" />
             </div>
             <div>
-              <div className="font-display text-2xl tracking-widest text-foreground/90 mb-3">
+              <div className="font-display text-2xl tracking-widest text-primary-foreground mb-3">
                 •••• •••• •••• 8423
               </div>
-              <div className="flex justify-between text-xs text-muted-foreground uppercase tracking-wider">
+              <div className="flex justify-between text-xs text-primary-foreground/75 uppercase tracking-wider">
                 <span>{t("titulaire_prive")}</span>
                 <span>12 / 32</span>
               </div>
