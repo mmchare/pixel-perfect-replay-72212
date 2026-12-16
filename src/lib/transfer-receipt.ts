@@ -1,7 +1,7 @@
 /** Only fields already readable by a transfer's parties; never include KYC files or balances. */
 export type ReceiptTransfer = {
   id: string; sender_id: string; recipient_user_id: string | null;
-  recipient_identifier: string; amount: number; currency: string;
+  recipient_identifier: string; amount: number | null; currency: string;
   reference: string | null; purpose: string | null; status: string;
   progress: number; recipient_status: string; recipient_progress: number;
   block_reason: string | null; recipient_block_reason: string | null;
@@ -31,6 +31,7 @@ export async function createTransferReceipt(transfer: ReceiptTransfer, userId: s
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   // Standard PDF fonts support French accents; normalize typography and replace unsupported glyphs safely.
   const safe = (value: string) => Array.from(value.replace(/[\u202f\u00a0\t]/g, " ")).map(char => {
+    if (char === "\n" || char === "\r") return char;
     try { regular.encodeText(char); return char; } catch { return "?"; }
   }).join("");
   const navy = rgb(0, 0.23, 0.44), blue = rgb(0.02, 0.43, 0.68), ink = rgb(0.09, 0.17, 0.23), muted = rgb(0.37, 0.43, 0.49);
@@ -54,9 +55,15 @@ export async function createTransferReceipt(transfer: ReceiptTransfer, userId: s
   function wrapped(text: string) {
     for (const paragraph of safe(text).split(/\r?\n/)) {
       let current = "";
-      for (const char of paragraph) {
-        if (regular.widthOfTextAtSize(current + char, 10) > 505) { line(current); current = ""; }
-        current += char;
+      for (const word of paragraph.split(" ")) {
+        const candidate = current ? current + " " + word : word;
+        if (regular.widthOfTextAtSize(candidate, 10) > 505 && current) { line(current); current = ""; }
+        if (regular.widthOfTextAtSize(word, 10) > 505) {
+          for (const char of word) {
+            if (regular.widthOfTextAtSize(current + char, 10) > 505) { line(current); current = ""; }
+            current += char;
+          }
+        } else current = current ? current + " " + word : word;
       }
       line(current);
     }
@@ -65,7 +72,7 @@ export async function createTransferReceipt(transfer: ReceiptTransfer, userId: s
   startPage();
   line(outcome.label.toUpperCase(), true, 18, blue); y -= 8;
   field(en ? "Document reference" : "Référence du document", ref);
-  field(en ? "Transfer amount" : "Montant du virement", Number(transfer.amount).toLocaleString(en ? "en-GB" : "fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + transfer.currency);
+  field(en ? "Transfer amount" : "Montant du virement", transfer.amount === null ? (en ? "Invalid / not provided" : "Invalide / non renseigné") : Number(transfer.amount).toLocaleString(en ? "en-GB" : "fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + transfer.currency);
   field(en ? "Created / last updated" : "Création / dernière mise à jour", date(transfer.created_at) + " / " + date(transfer.updated_at));
   field(en ? "Sender identifier" : "Identifiant émetteur", transfer.sender_id);
   field(en ? "Beneficiary" : "Destinataire", transfer.recipient_identifier);

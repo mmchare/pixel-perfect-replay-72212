@@ -382,6 +382,61 @@ export type Database = {
         }
         Relationships: []
       }
+      transfer_refusals: {
+        Row: {
+          amount: number | null
+          block_reason: string
+          created_at: string
+          currency: string | null
+          id: string
+          purpose: string | null
+          recipient_identifier: string
+          recipient_user_id: string | null
+          reference: string | null
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          block_reason: string
+          created_at?: string
+          currency?: string | null
+          id?: string
+          purpose?: string | null
+          recipient_identifier: string
+          recipient_user_id?: string | null
+          reference?: string | null
+          sender_id: string
+        }
+        Update: {
+          amount?: number | null
+          block_reason?: string
+          created_at?: string
+          currency?: string | null
+          id?: string
+          purpose?: string | null
+          recipient_identifier?: string
+          recipient_user_id?: string | null
+          reference?: string | null
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transfer_refusals_recipient_user_id_fkey"
+            columns: ["recipient_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transfer_refusals_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transfers: {
         Row: {
           amount: number
@@ -537,7 +592,29 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      transfer_receipt_records: {
+        Row: {
+          amount: number | null
+          block_reason: string | null
+          created_at: string | null
+          currency: string | null
+          current_step: string | null
+          id: string | null
+          progress: number | null
+          purpose: string | null
+          recipient_block_reason: string | null
+          recipient_identifier: string | null
+          recipient_progress: number | null
+          recipient_status: string | null
+          recipient_user_id: string | null
+          reference: string | null
+          sender_id: string | null
+          status: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       add_payment_method_card: {
@@ -699,6 +776,7 @@ export type Database = {
         Returns: boolean
       }
       complete_transfer: { Args: { _id: string }; Returns: undefined }
+      complete_transfer_documented: { Args: { _id: string }; Returns: Json }
       compute_required_documents: {
         Args: { _amount_cad: number }
         Returns: Json
@@ -782,6 +860,16 @@ export type Database = {
           _reference?: string
         }
         Returns: string
+      }
+      start_transfer_documented: {
+        Args: {
+          _amount: number
+          _from_wallet: string
+          _purpose?: string
+          _recipient: string
+          _reference?: string
+        }
+        Returns: Json
       }
       submit_kyc: {
         Args: {

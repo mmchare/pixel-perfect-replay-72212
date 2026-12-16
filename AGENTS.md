@@ -41,3 +41,6 @@ use the editor.
 - Final demo-transfer debits are atomic in complete_transfer; verify cancellation, both account owners/currencies, KYC, recipient and balance after row locks.
 - If cancellation precedes transfer creation completion, cancel the returned transfer ID before starting progress.
 - Compliance-rule SELECT access exposes active rules to authenticated transfer clients and inactive rules only to admins; keep admin-only writes unchanged to preserve transfer evaluation and private draft configuration.
+
+- Transfer receipt PDFs are generated on demand from a fresh recipient-scoped RLS read; keep them private and explicitly demo-only, never certify pending transfers as paid.
+- Transfer receipt status/reason mapping and PDF generation live in src/lib/transfer-receipt.ts; retain pagination and recorded reasons without inventing fiscal or banking assertions.

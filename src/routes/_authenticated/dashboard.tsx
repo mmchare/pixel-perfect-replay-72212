@@ -34,7 +34,14 @@ import {
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Tableau de bord · CITYBANK" }] }),
+  head: () => ({ meta: [
+    { title: "Tableau de bord · CITYBANK" },
+    { name: "description", content: "Consultez vos comptes, vos virements et leurs justificatifs privés CITYBANK." },
+    { property: "og:title", content: "Tableau de bord · CITYBANK" },
+    { property: "og:description", content: "Comptes, virements et justificatifs privés de démonstration." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Dashboard,
 });
 
@@ -282,9 +289,10 @@ function Dashboard() {
     }
     if (cancelledRef.current) return;
     if (tId) {
-      const { error: completeError } = await supabase.rpc("complete_transfer" as never, { _id: tId } as never);
-      if (completeError) {
-        setBlockReason(completeError.message);
+      const { data: completion, error: completeError } = await supabase.rpc("complete_transfer_documented", { _id: tId });
+      const result = completion as { status?: string; reason?: string } | null;
+      if (completeError || result?.status !== "success") {
+        setBlockReason(completeError?.message || result?.reason || "Finalisation refusée");
         setPhase("awaiting_recipient");
         return;
       }
@@ -357,16 +365,10 @@ function Dashboard() {
   async function startTransfer(e: React.FormEvent) {
     e.preventDefault();
     const amount = parseFloat(transferAmount);
-    if (!transferFrom) return toast.error("Sélectionnez un portefeuille");
-    if (!transferTo.trim()) return toast.error("Destinataire requis");
-    if (!amount || amount <= 0) return toast.error("Montant invalide");
-    if (!transferPurpose) return toast.error("Le motif du virement est obligatoire");
     if (requiresDetail && transferPurposeDetail.trim().length < 5) {
       return toast.error("Décrivez précisément le motif du virement");
     }
     const w = (wallets ?? []).find((x) => x.id === transferFrom);
-    if (!w) return toast.error("Portefeuille introuvable");
-    if (amount > Number(w.balance)) return toast.error("Solde insuffisant");
     const reason = evaluateBlockReason(amount, transferTo, profile?.kyc_status ?? "pending");
     const docRule = matchSenderDocumentRule(rules ?? [], transferPurpose);
     const docsNeeded = docRule?.required_documents ?? [];
@@ -377,10 +379,10 @@ function Dashboard() {
     setAiNotice(null);
     setPhase("verifying");
     // Create the transfer record server-side (notifies sender + recipient if known)
-    const { data: tId, error } = await supabase.rpc("start_transfer" as never, {
-      _from_wallet: transferFrom,
+    const { data: tId, error } = await supabase.rpc("start_transfer_documented" as never, {
+      _from_wallet: transferFrom || null,
       _recipient: transferTo.trim(),
-      _amount: amount,
+      _amount: Number.isFinite(amount) ? amount : null,
       _reference: transferRef || null,
       _purpose: transferPurpose,
     } as never);
@@ -389,7 +391,14 @@ function Dashboard() {
       setPhase("form");
       return;
     }
-    const id = (tId as unknown) as string;
+    const result = tId as unknown as { id: string; status: string; reason?: string };
+    if (result.status === "failed") {
+      toast.error(result.reason || "Virement refusé", { description: "Le justificatif est disponible au destinataire identifié. Aucun fonds débité." });
+      setPhase("form");
+      void qc.invalidateQueries({ queryKey: ["transfer-receipts"] });
+      return;
+    }
+    const id = result.id;
     setTransferId(id);
     // Cancellation can happen while the creation request is still in flight.
     if (cancelledRef.current) {
@@ -404,7 +413,7 @@ function Dashboard() {
     if (requiresDetail) {
       try {
         const analysis = await analyzeTransferPurpose({
-          data: { description: transferPurposeDetail.trim(), amount, currency: w.currency },
+          data: { description: transferPurposeDetail.trim(), amount, currency: w?.currency ?? "CAD" },
         });
         if (analysis.flagged) {
           const { error: blockError } = await supabase.rpc("apply_ai_recipient_block" as never, {

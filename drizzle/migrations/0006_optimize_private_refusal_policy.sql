@@ -1,0 +1,1 @@
+ALTER POLICY "Transfer parties read refusal receipts" ON public.transfer_refusals USING ((select auth.uid()) = sender_id OR (select auth.uid()) = recipient_user_id);
