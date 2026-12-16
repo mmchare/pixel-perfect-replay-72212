@@ -5,7 +5,7 @@ import { FileText, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { RECEIPT_FIELDS, createTransferReceipt, deliverReceipt, receiptOutcome, type ReceiptTransfer } from "@/lib/transfer-receipt";
+import { RECEIPT_FIELDS, createTransferReceipt, deliverReceipt, receiptOutcome, receiptRecipientStatus, type ReceiptTransfer } from "@/lib/transfer-receipt";
 
 function ReceiptButton({ transfer, userId, en }: { transfer: ReceiptTransfer; userId: string; en: boolean }) {
   const { t } = useTranslation();
@@ -46,7 +46,7 @@ export function TransferReceipts({ userId }: { userId: string | null }) {
     <div><h2 className="font-display text-xl flex items-center gap-2"><FileText className="h-5 w-5 text-primary" />{en ? "Transfer receipts" : "Justificatifs de virement"}</h2><p className="text-sm text-muted-foreground mt-1">{en ? "Received transfers, for every recorded status. Private demonstration documents." : "Virements reçus, quel que soit leur statut enregistré. Documents privés de démonstration."}</p></div>
     {query.isPending ? <p role="status">{en ? "Loading…" : "Chargement…"}</p> : query.isError ? <div role="alert"><p>{en ? "Receipts could not be loaded." : "Impossible de charger les justificatifs."}</p><Button variant="outline" onClick={() => void query.refetch()}>{en ? "Retry" : "Réessayer"}</Button></div> : query.data.transfers.length === 0 ? <p className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">{en ? "No recorded incoming transfers." : "Aucun virement entrant enregistré."}</p> : <div className="rounded-xl border border-border bg-card divide-y divide-border">
       {query.data.transfers.map(transfer => <article key={transfer.id} aria-label={`Virement ${transfer.id}`} className="p-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-        <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{transfer.amount === null ? (en ? "Invalid amount" : "Montant invalide") : Number(transfer.amount).toLocaleString(en ? "en-GB" : "fr-FR", { minimumFractionDigits: 2 })} {transfer.currency}</p><span className="rounded-full bg-secondary px-2 py-1 text-xs">{receiptOutcome(transfer, en).label}</span></div><p className="text-xs text-muted-foreground mt-1 break-all">CB-{transfer.id.toUpperCase()}</p><p className="text-xs text-muted-foreground">{new Date(transfer.created_at).toLocaleString(en ? "en-GB" : "fr-FR")}</p></div>
+        <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{transfer.amount === null ? (en ? "Invalid amount" : "Montant invalide") : Number(transfer.amount).toLocaleString(en ? "en-GB" : "fr-FR", { minimumFractionDigits: 2 })} {transfer.currency}</p><span className="rounded-full bg-secondary px-2 py-1 text-xs">{receiptOutcome(transfer, en).label}</span></div><p className="text-xs text-muted-foreground mt-1">{receiptRecipientStatus(transfer.recipient_status, en)}</p><p className="text-xs text-muted-foreground break-all">CB-{transfer.id.toUpperCase()}</p><p className="text-xs text-muted-foreground">{new Date(transfer.created_at).toLocaleString(en ? "en-GB" : "fr-FR")}</p></div>
         <ReceiptButton transfer={transfer} userId={userId} en={en} />
       </article>)}
     </div>}

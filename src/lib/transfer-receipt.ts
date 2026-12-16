@@ -19,6 +19,45 @@ export function receiptOutcome(transfer: ReceiptTransfer, en = false) {
   }
 }
 
+/** Readable labels for every recipient-side status written by the transfer migrations; unknown codes stay visible but are never presented as a credit. */
+const RECIPIENT_STATUS_LABELS: Record<string, [fr: string, en: string]> = {
+  pending: ["En attente de vérification", "Awaiting verification"],
+  ok: ["Vérifications destinataire validées", "Recipient checks approved"],
+  blocked: [
+    "Bloqué : identité du destinataire à vérifier",
+    "Blocked: recipient identity to be verified",
+  ],
+  documents_required: [
+    "Justificatifs demandés au destinataire",
+    "Supporting documents requested from the recipient",
+  ],
+  documents_review: [
+    "Justificatifs du destinataire en cours d’examen",
+    "Recipient documents under review",
+  ],
+  tier_upgrade_required: [
+    "Niveau de compte du destinataire à relever",
+    "Recipient account tier upgrade required",
+  ],
+  sender_purpose_block: [
+    "En attente des justificatifs de l’émetteur",
+    "Awaiting sender supporting documents",
+  ],
+  cancelled: ["Annulé", "Cancelled"],
+  not_credited: [
+    "Non crédité : virement refusé avant création",
+    "Not credited: transfer refused before creation",
+  ],
+};
+
+export function receiptRecipientStatus(status: string, en = false) {
+  const label = RECIPIENT_STATUS_LABELS[status];
+  if (label) return en ? label[1] : label[0];
+  return en
+    ? `Unlisted status (${status}), no credit certified`
+    : `État non répertorié (${status}), aucun crédit attesté`;
+}
+
 export function assertReceiptRecipient(transfer: ReceiptTransfer, userId: string) {
   if (!userId || transfer.recipient_user_id !== userId) throw new Error("Accès au justificatif non autorisé");
 }
@@ -80,7 +119,7 @@ export async function createTransferReceipt(transfer: ReceiptTransfer, userId: s
   field(en ? "Payment reference" : "Référence / communication", transfer.reference || (en ? "Not provided" : "Non renseignée"));
   field(en ? "Outcome and explanation" : "Résultat et explication", outcome.reason);
   if (transfer.status !== "success" && transfer.recipient_block_reason && transfer.recipient_block_reason !== outcome.reason) field(en ? "Beneficiary-side reason" : "Motif côté destinataire", transfer.recipient_block_reason);
-  field(en ? "Recorded verification state" : "État de vérification enregistré", `${en ? "Sender" : "Émetteur"} : ${transfer.progress}% · ${en ? "Recipient" : "Destinataire"} : ${transfer.recipient_progress}% (${transfer.recipient_status})`);
+  field(en ? "Recorded verification state" : "État de vérification enregistré", `${en ? "Sender" : "Émetteur"} : ${transfer.progress}% · ${en ? "Recipient" : "Destinataire"} : ${transfer.recipient_progress}% (${receiptRecipientStatus(transfer.recipient_status, en)})`);
   field(en ? "Document generated" : "Document généré le", date(new Date().toISOString()));
   wrapped(en ? "Private snapshot of the recorded transfer at generation time. Download again for the latest status. This is not a commercial invoice, SWIFT confirmation or proof of a real bank payment. No fees or taxes are certified." : "Document privé reflétant les données enregistrées au moment de sa génération. Téléchargez une nouvelle version pour obtenir le dernier statut. Ce justificatif n’est ni une facture commerciale, ni une confirmation SWIFT, ni une preuve de paiement bancaire réel. Aucun frais ni taxe n’est attesté.");
   pdf.setTitle("CITYBANK - " + ref); pdf.setAuthor("CITYBANK - Démonstration");
