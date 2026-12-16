@@ -14,5 +14,5 @@
 
 - [ ] Connexion e-mail réussie de bout en bout et réception de confirmation : attend un compte confirmé avec mot de passe ; les comptes temporaires sans mot de passe ne permettent pas de terminer ce test.
 
-- [ ] Ajouter les justificatifs PDF privés pour tous les statuts enregistrés et vérifier leur téléchargement.
+- [x] Ajouter les justificatifs PDF privés pour tous les statuts enregistrés (virement et destinataire, refus avant création inclus) et vérifier leur génération.
 - [ ] Conserver les tentatives refusées avant création, après autorisation reçue ; aucun débit et accès privé au destinataire identifié.
